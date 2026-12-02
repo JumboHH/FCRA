@@ -1,61 +1,62 @@
 # Fuzzy Contextual Role Allocation (FCRA)
 
-FCRA is a multivariate time-series forecasting model. It decomposes each input window into additive bands and uses descriptors computed from historical observations to estimate support for trend and seasonal forecasting paths. The repository will provide the implementation and reproduction materials for manuscript IJA-D-26-00842.
-
-This is a release preview. The configuration and environment files below are included for review. The commands refer to the existing FCRA mechanism code archive, which supplies the training and analysis scripts.
+Code for *Fuzzy Contextual Role Allocation across Temporal Scales for Long-Term Time Series Forecasting*. FCRA decomposes each input window into additive bands and uses historical descriptors to quantify support for trend and seasonal forecasting paths. The implementation includes FCRA, the matched MLP, and the component ablations.
 
 ## Data
 
-The benchmarks use a 96-step look-back window and prediction horizons of 96, 192, 336, and 720 steps. We use chronological train, validation, and test splits and compute MSE and MAE on data standardized using training-set statistics. The experiment seeds are 2021, 2022, and 2023.
-
-Download ETTh1, ETTh2, ETTm1, ETTm2, Weather, and Electricity from the [Time-Series-Library benchmark collection](https://huggingface.co/datasets/thuml/Time-Series-Library). Arrange the CSV files as follows.
+Download the ETT, Weather, and Electricity CSVs from the [Time-Series-Library benchmark collection](https://huggingface.co/datasets/thuml/Time-Series-Library). Place them as follows.
 
 ```text
 dataset/
-  ETT-small/
-    ETTh1.csv
-    ETTh2.csv
-    ETTm1.csv
-    ETTm2.csv
-  electricity/
-    electricity.csv
-  weather/
-    weather.csv
+  ETT-small/{ETTh1,ETTh2,ETTm1,ETTm2}.csv
+  electricity/electricity.csv
+  weather/weather.csv
 ```
 
-Check the files from the project root with `sha256sum -c data-sha256.txt` on Linux or `shasum -a 256 -c data-sha256.txt` on macOS. [Data checksums](data-sha256.txt)
+Run `sha256sum -c data-sha256.txt` from the repository root. On macOS, use `shasum -a 256 -c data-sha256.txt`. Forecasting experiments use a 96-step input and horizons of 96, 192, 336, and 720. The loaders use chronological splits and fit the scalers on the training split.
 
 ## Quick start
 
-From the extracted mechanism code archive, create a Python 3.13.5 environment and install the dependencies in its `requirements-local.txt`. This CPU example trains the recorded ETTh1-H96 recipe with all three seeds, saves checkpoints using the validation split, and evaluates the selected checkpoints on the test split.
+The A800 environment used Python 3.9.23 and PyTorch 2.0.0 built for CUDA 11.7. See [the recorded versions](environment/a800-packages.json) for the full environment. To install the dependencies for the FCRA forecasting example in that Python environment:
 
 ```bash
-python -m pip install -r requirements-local.txt
-python -m experiments.tune_fcra_multiseed_validation \
-  --dataset ETTh1 --horizon 96 --candidates baseline \
-  --seeds 2021 2022 2023 --confirm-test --output-dir outputs/quickstart_etth1_h96
+python -m pip install torch==2.0.0 --index-url https://download.pytorch.org/whl/cu117
+python -m pip install numpy==1.22.4 scipy==1.13.1 pandas==2.3.3 \
+  scikit-learn==1.3.0 matplotlib==3.6.1 sktime==0.38.5 \
+  tqdm==4.67.3 patool==1.15.0 huggingface-hub==0.20.3
 ```
 
-This quick start uses a batch size of 32, learning rate of 0.005, a 20-epoch cap, and early-stopping patience of 4. The CPU example uses the same training recipe as the ETTh1-H96 benchmark configuration. The benchmark metrics in the manuscript use the recorded runs identified in the configuration. [A800 package versions](environment/a800-packages.json)
+Run the ETTh1-H96 reference recipe with one seed. Repeat it with `--seed` and `--experiment_seed` set to 2022 and 2023 to obtain the other two runs.
 
-## Forecasting configurations
+```bash
+python run.py --task_name long_term_forecast --is_training 1 \
+  --model LevelShapeFuzzyBandConsequentDLinear --model_id FCRA_ETTh1_H96_s2021 \
+  --root_path ./dataset/ETT-small/ --data_path ETTh1.csv --data ETTh1 \
+  --features M --freq h --enc_in 7 --dec_in 7 --c_out 7 \
+  --seq_len 96 --label_len 48 --pred_len 96 --batch_size 32 \
+  --learning_rate 0.005 --lradj type1 --train_epochs 20 --patience 4 \
+  --num_workers 0 --seed 2021 --experiment_seed 2021 \
+  --nested_band_mode band --nested_band_kernels 13,25,49 --nested_band_mono_weight 0 \
+  --disable_epoch_test --disable_test_array_save --isolate_loader_rng
+```
 
-| File | Contents |
+## Source layout
+
+| Path | Contents |
 | --- | --- |
-| [FCRA configurations](configs/fcra.json) | The ten candidate recipes and the effective training parameters for the 24 dataset–horizon settings in the A800 reference runs. |
-| [Baseline configurations](configs/baselines.json) | The 936 recorded argument lists for 13 baseline models, with entry points, source snapshots, and implementation commits. |
-| [MoLE-DLinear search](configs/mole_search.json) | The 36-candidate grid and the validation-selected configuration for each of the 24 settings. |
-
-Table 2 aggregates the unrounded per-seed results underlying Table 1. The A800 FCRA configurations follow the one-standard-error validation rule.
-
-The baseline manifests retain the arguments from the completed runs. The placeholders `{dataset_root}`, `{checkpoint_root}`, and `{baseline_root}` stand for absolute paths on the reader’s machine. Run each entry point from the indicated source snapshot and pass the corresponding arguments. Set the environment variables recorded in the manifest, substituting the run’s `seed` wherever it shows `{seed}`. The release will provide the corresponding source versions and patches. For RLinear and PatchTST, the paper scores include all test windows using the saved checkpoints.
+| [`run.py`](run.py) | Forecasting training and evaluation entry point |
+| [`models/`](models) | FCRA and the parameter-matched MLP |
+| [`data_provider/`](data_provider) | Benchmark data loading, splitting, and scaling |
+| [`experiments/`](experiments) | Configuration search, ablation training, frozen interventions, and learned-prior analysis |
+| [`scripts/revision/`](scripts/revision) | Analysis and table and figure generation from experiment outputs |
+| [`configs/`](configs) | FCRA reference recipes, baseline arguments, and the MoLE-DLinear search grid |
 
 ## Mechanism experiments
 
-Use the mechanism code archive to reproduce the matched-MLP and component-ablation tables from the per-seed measurements.
+Run the experiment scripts with `--help` for the required inputs. The matched-MLP and ablation script uses selected FCRA configurations and the results of the corresponding full-model runs. The frozen-intervention and learned-prior scripts use trained checkpoints.
 
-```bash
-python scripts/revision/build_local_mechanism_tables.py --output regenerated.tex
-```
+The analysis scripts take model outputs or per-seed result files as inputs. Generate those inputs before building the tables or figures.
 
-The archive also contains scripts to train the matched MLP and ablation variants, evaluate frozen perturbations, extract learned structural priors, and summarize the band–channel analysis. The archive’s README documents their entry points and inputs.
+## Credits
+
+The forecasting runner builds on [Time-Series-Library](https://github.com/thuml/Time-Series-Library). See [LICENSE](LICENSE) for its license and attribution.
