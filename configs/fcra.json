@@ -1,0 +1,610 @@
+{
+  "model": "LevelShapeFuzzyBandConsequentDLinear",
+  "task": "long_term_forecast",
+  "look_back": 96,
+  "label_length": 48,
+  "horizons": [
+    96,
+    192,
+    336,
+    720
+  ],
+  "seeds": [
+    2021,
+    2022,
+    2023
+  ],
+  "features": "M",
+  "loss": "MSE",
+  "optimizer": "Adam",
+  "num_workers": 0,
+  "isolate_loader_rng": true,
+  "evaluate_test_each_epoch": false,
+  "band_mode": "band",
+  "band_kernels": [
+    13,
+    25,
+    49
+  ],
+  "band_monotonicity_weight": 0.0,
+  "datasets": {
+    "ETTh1": {
+      "csv": "dataset/ETT-small/ETTh1.csv",
+      "loader": "ETTh1",
+      "frequency": "h",
+      "channels": 7,
+      "base_batch_size": 32
+    },
+    "ETTh2": {
+      "csv": "dataset/ETT-small/ETTh2.csv",
+      "loader": "ETTh2",
+      "frequency": "h",
+      "channels": 7,
+      "base_batch_size": 32
+    },
+    "ETTm1": {
+      "csv": "dataset/ETT-small/ETTm1.csv",
+      "loader": "ETTm1",
+      "frequency": "t",
+      "channels": 7,
+      "base_batch_size": 32
+    },
+    "ETTm2": {
+      "csv": "dataset/ETT-small/ETTm2.csv",
+      "loader": "ETTm2",
+      "frequency": "t",
+      "channels": 7,
+      "base_batch_size": 32
+    },
+    "Electricity": {
+      "csv": "dataset/electricity/electricity.csv",
+      "loader": "custom",
+      "frequency": "h",
+      "channels": 321,
+      "base_batch_size": 64
+    },
+    "Weather": {
+      "csv": "dataset/weather/weather.csv",
+      "loader": "custom",
+      "frequency": "h",
+      "channels": 21,
+      "base_batch_size": 32
+    }
+  },
+  "candidate_grid": {
+    "baseline": {
+      "learning_rate": 0.005,
+      "lradj": "type1",
+      "train_epochs": 20,
+      "patience": 4,
+      "batch_multiplier": 1,
+      "weight_decay": 0.0,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999
+    },
+    "type1_lr003": {
+      "learning_rate": 0.003,
+      "lradj": "type1",
+      "train_epochs": 20,
+      "patience": 4,
+      "batch_multiplier": 1,
+      "weight_decay": 0.0,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999
+    },
+    "type1_lr007": {
+      "learning_rate": 0.007,
+      "lradj": "type1",
+      "train_epochs": 20,
+      "patience": 4,
+      "batch_multiplier": 1,
+      "weight_decay": 0.0,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999
+    },
+    "batch_x2_type1": {
+      "learning_rate": 0.005,
+      "lradj": "type1",
+      "train_epochs": 20,
+      "patience": 4,
+      "batch_multiplier": 2,
+      "weight_decay": 0.0,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999
+    },
+    "type3": {
+      "learning_rate": 0.005,
+      "lradj": "type3",
+      "train_epochs": 20,
+      "patience": 4,
+      "batch_multiplier": 1,
+      "weight_decay": 0.0,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999
+    },
+    "cosine": {
+      "learning_rate": 0.005,
+      "lradj": "cosine",
+      "train_epochs": 20,
+      "patience": 4,
+      "batch_multiplier": 1,
+      "weight_decay": 0.0,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999
+    },
+    "low_lr_type3": {
+      "learning_rate": 0.002,
+      "lradj": "type3",
+      "train_epochs": 30,
+      "patience": 6,
+      "batch_multiplier": 1,
+      "weight_decay": 0.0,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999
+    },
+    "batch_x2_type3": {
+      "learning_rate": 0.002,
+      "lradj": "type3",
+      "train_epochs": 30,
+      "patience": 6,
+      "batch_multiplier": 2,
+      "weight_decay": 0.0,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999
+    },
+    "weight_decay_1e4": {
+      "learning_rate": 0.002,
+      "lradj": "type3",
+      "train_epochs": 30,
+      "patience": 6,
+      "batch_multiplier": 1,
+      "weight_decay": 0.0001,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999
+    },
+    "beta1_085": {
+      "learning_rate": 0.002,
+      "lradj": "type3",
+      "train_epochs": 30,
+      "patience": 6,
+      "batch_multiplier": 1,
+      "weight_decay": 0.0,
+      "adam_beta1": 0.85,
+      "adam_beta2": 0.999
+    }
+  },
+  "settings": [
+    {
+      "dataset": "ETTh1",
+      "horizon": 96,
+      "a800_reference": {
+        "candidate_id": "baseline",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.005,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 192,
+      "a800_reference": {
+        "candidate_id": "baseline",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.005,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 336,
+      "a800_reference": {
+        "candidate_id": "beta1_085",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.002,
+        "lradj": "type3",
+        "train_epochs": 30,
+        "patience": 6,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.85,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 720,
+      "a800_reference": {
+        "candidate_id": "baseline",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.005,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 96,
+      "a800_reference": {
+        "candidate_id": "type1_lr003",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.003,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 192,
+      "a800_reference": {
+        "candidate_id": "type1_lr003",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.003,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 336,
+      "a800_reference": {
+        "candidate_id": "type1_lr003",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.003,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 720,
+      "a800_reference": {
+        "candidate_id": "beta1_085",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.002,
+        "lradj": "type3",
+        "train_epochs": 30,
+        "patience": 6,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.85,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 96,
+      "a800_reference": {
+        "candidate_id": "baseline",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.005,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 192,
+      "a800_reference": {
+        "candidate_id": "baseline",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.005,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 336,
+      "a800_reference": {
+        "candidate_id": "type1_lr007",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.007,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 720,
+      "a800_reference": {
+        "candidate_id": "baseline",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.005,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 96,
+      "a800_reference": {
+        "candidate_id": "baseline",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.005,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 192,
+      "a800_reference": {
+        "candidate_id": "type1_lr007",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.007,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 336,
+      "a800_reference": {
+        "candidate_id": "baseline",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.005,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 720,
+      "a800_reference": {
+        "candidate_id": "type1_lr003",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.003,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 96,
+      "a800_reference": {
+        "candidate_id": "beta1_085",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 64,
+        "learning_rate": 0.002,
+        "lradj": "type3",
+        "train_epochs": 30,
+        "patience": 6,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.85,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 192,
+      "a800_reference": {
+        "candidate_id": "type1_lr007",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 64,
+        "learning_rate": 0.007,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 336,
+      "a800_reference": {
+        "candidate_id": "cosine",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 64,
+        "learning_rate": 0.005,
+        "lradj": "cosine",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 720,
+      "a800_reference": {
+        "candidate_id": "low_lr_type3",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 64,
+        "learning_rate": 0.002,
+        "lradj": "type3",
+        "train_epochs": 30,
+        "patience": 6,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 96,
+      "a800_reference": {
+        "candidate_id": "batch_x2_type1",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 64,
+        "learning_rate": 0.005,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 192,
+      "a800_reference": {
+        "candidate_id": "batch_x2_type1",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 64,
+        "learning_rate": 0.005,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 336,
+      "a800_reference": {
+        "candidate_id": "type1_lr003",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.003,
+        "lradj": "type1",
+        "train_epochs": 20,
+        "patience": 4,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 720,
+      "a800_reference": {
+        "candidate_id": "low_lr_type3",
+        "device": "NVIDIA A800",
+        "source_snapshot": "FCRA_confirmatory_20261116",
+        "selection": "validation_one_standard_error",
+        "batch_size": 32,
+        "learning_rate": 0.002,
+        "lradj": "type3",
+        "train_epochs": 30,
+        "patience": 6,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999
+      }
+    }
+  ]
+}

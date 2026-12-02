@@ -1,0 +1,240 @@
+{
+  "selection_seed": 2021,
+  "criterion": "minimum_validation_mse",
+  "candidates_per_setting": 36,
+  "learning_rates": [
+    0.005,
+    0.01,
+    0.05
+  ],
+  "expert_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "head_dropout": [
+    0.0,
+    0.2
+  ],
+  "selected": [
+    {
+      "dataset": "ETTh1",
+      "horizon": 96,
+      "candidate_id": "lr0.01_h4_d0.2",
+      "learning_rate": 0.01,
+      "t_dim": 4,
+      "head_dropout": 0.2,
+      "validation_mse": 0.6433068
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 192,
+      "candidate_id": "lr0.01_h3_d0.2",
+      "learning_rate": 0.01,
+      "t_dim": 3,
+      "head_dropout": 0.2,
+      "validation_mse": 0.8681417
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 336,
+      "candidate_id": "lr0.005_h3_d0.2",
+      "learning_rate": 0.005,
+      "t_dim": 3,
+      "head_dropout": 0.2,
+      "validation_mse": 1.0455002
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 720,
+      "candidate_id": "lr0.05_h6_d0.2",
+      "learning_rate": 0.05,
+      "t_dim": 6,
+      "head_dropout": 0.2,
+      "validation_mse": 1.1942771
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 96,
+      "candidate_id": "lr0.05_h3_d0.2",
+      "learning_rate": 0.05,
+      "t_dim": 3,
+      "head_dropout": 0.2,
+      "validation_mse": 0.2161949
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 192,
+      "candidate_id": "lr0.01_h2_d0.2",
+      "learning_rate": 0.01,
+      "t_dim": 2,
+      "head_dropout": 0.2,
+      "validation_mse": 0.2925804
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 336,
+      "candidate_id": "lr0.005_h2_d0.2",
+      "learning_rate": 0.005,
+      "t_dim": 2,
+      "head_dropout": 0.2,
+      "validation_mse": 0.3674874
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 720,
+      "candidate_id": "lr0.005_h1_d0",
+      "learning_rate": 0.005,
+      "t_dim": 1,
+      "head_dropout": 0.0,
+      "validation_mse": 0.6391445
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 96,
+      "candidate_id": "lr0.01_h3_d0.2",
+      "learning_rate": 0.01,
+      "t_dim": 3,
+      "head_dropout": 0.2,
+      "validation_mse": 0.3789359
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 192,
+      "candidate_id": "lr0.01_h6_d0.2",
+      "learning_rate": 0.01,
+      "t_dim": 6,
+      "head_dropout": 0.2,
+      "validation_mse": 0.4973139
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 336,
+      "candidate_id": "lr0.005_h4_d0.2",
+      "learning_rate": 0.005,
+      "t_dim": 4,
+      "head_dropout": 0.2,
+      "validation_mse": 0.623255
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 720,
+      "candidate_id": "lr0.01_h4_d0.2",
+      "learning_rate": 0.01,
+      "t_dim": 4,
+      "head_dropout": 0.2,
+      "validation_mse": 0.866655
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 96,
+      "candidate_id": "lr0.05_h2_d0.2",
+      "learning_rate": 0.05,
+      "t_dim": 2,
+      "head_dropout": 0.2,
+      "validation_mse": 0.1282159
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 192,
+      "candidate_id": "lr0.01_h2_d0.2",
+      "learning_rate": 0.01,
+      "t_dim": 2,
+      "head_dropout": 0.2,
+      "validation_mse": 0.1746986
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 336,
+      "candidate_id": "lr0.05_h1_d0",
+      "learning_rate": 0.05,
+      "t_dim": 1,
+      "head_dropout": 0.0,
+      "validation_mse": 0.2188677
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 720,
+      "candidate_id": "lr0.005_h1_d0",
+      "learning_rate": 0.005,
+      "t_dim": 1,
+      "head_dropout": 0.0,
+      "validation_mse": 0.2910947
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 96,
+      "candidate_id": "lr0.01_h6_d0",
+      "learning_rate": 0.01,
+      "t_dim": 6,
+      "head_dropout": 0.0,
+      "validation_mse": 0.1338964
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 192,
+      "candidate_id": "lr0.01_h6_d0.2",
+      "learning_rate": 0.01,
+      "t_dim": 6,
+      "head_dropout": 0.2,
+      "validation_mse": 0.1445792
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 336,
+      "candidate_id": "lr0.05_h5_d0",
+      "learning_rate": 0.05,
+      "t_dim": 5,
+      "head_dropout": 0.0,
+      "validation_mse": 0.1561219
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 720,
+      "candidate_id": "lr0.01_h6_d0.2",
+      "learning_rate": 0.01,
+      "t_dim": 6,
+      "head_dropout": 0.2,
+      "validation_mse": 0.1852423
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 96,
+      "candidate_id": "lr0.05_h6_d0",
+      "learning_rate": 0.05,
+      "t_dim": 6,
+      "head_dropout": 0.0,
+      "validation_mse": 0.384684
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 192,
+      "candidate_id": "lr0.05_h6_d0.2",
+      "learning_rate": 0.05,
+      "t_dim": 6,
+      "head_dropout": 0.2,
+      "validation_mse": 0.440237
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 336,
+      "candidate_id": "lr0.05_h6_d0.2",
+      "learning_rate": 0.05,
+      "t_dim": 6,
+      "head_dropout": 0.2,
+      "validation_mse": 0.5062181
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 720,
+      "candidate_id": "lr0.05_h6_d0",
+      "learning_rate": 0.05,
+      "t_dim": 6,
+      "head_dropout": 0.0,
+      "validation_mse": 0.6097787
+    }
+  ]
+}
